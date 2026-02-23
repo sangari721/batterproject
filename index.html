@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div class="main-card">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <h1><i class="fa-solid fa-calendar-days"></i> Smart Daily Planner</h1>
+      <span id="currentDateTime">Loading...</span>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+      <!-- LEFT PANEL -->
+      <div class="left-panel">
+
+        <!-- DATE CARD -->
+        <div class="card">
+          <h3 class="card-title">Choose Date</h3>
+          <hr class="divider">
+          <div class="date-input">
+            <i class="fa-solid fa-calendar-days"></i>
+            <input type="date" id="datePicker">
+          </div>
+        </div>
+
+        <!-- ADD TASK CARD -->
+        <div class="card">
+          <h3 class="card-title">Add Task</h3>
+          <hr class="divider">
+          <div class="task-input">
+            <i class="fa-regular fa-clock"></i>
+            <input type="time" id="curtime">
+          </div>
+          <div class="task-input">
+            <i class="fa-solid fa-pen"></i>
+            <input type="text" id="TaskMsg" placeholder="Enter task">
+          </div>
+          <button onclick="AddTask()">Add Task</button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT PANEL (TABLE) -->
+      <div class="table-card">
+        <h3 class="card-title">Tasks (Table View)</h3>
+        <hr class="divider">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Task</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody">
+         </tbody>
+        </table>
+      </div>
+
+     <div class="modal-overlay" id="modalOverlay" onclick="closeEdit()"></div>
+     <div class="edit-card" id="viewedit" style="display: none;">
+      </div>
+
+    <div class="alert-popup" id="alertPopup"></div>
+
+    </div>
+
+  </div>
+</body>
+</html>
+<script src="dashboard.js"></script>
